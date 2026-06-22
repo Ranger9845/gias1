@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit &amp; Contact — Gaia's Gifts</title>
+  <meta name="description" content="Visit Gaia's Gifts at 16 Broad St, Washington, NJ. Call (908) 223-1331 or send us a message to reserve a class or ask a question." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">✶</span>
+        <span>
+          <span class="brand__name">Gaia's Gifts</span><br />
+          <span class="brand__tag">Crystals · Reiki · Healing</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="classes.html">Classes</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Visit &amp; Contact</a>
+        <a href="dashboard.html" class="btn btn--ghost btn--sm">Owner Login</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:72px 0 40px">
+    <div class="container center">
+      <p class="eyebrow">We'd love to hear from you</p>
+      <h1>Visit &amp; Contact</h1>
+      <p class="lead center">Reserve a class, ask about a crystal, or just come browse. Our door — and our hearts — are open.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container contact-grid">
+      <div>
+        <h3>Reach the shop</h3>
+        <div class="info-row">
+          <div class="ic">📍</div>
+          <div><strong>Visit us</strong><br />16 Broad St, Washington, NJ 07882</div>
+        </div>
+        <div class="info-row">
+          <div class="ic">📞</div>
+          <div><strong>Call</strong><br /><a href="tel:+19082231331">(908) 223-1331</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">✉️</div>
+          <div><strong>Email</strong><br /><a href="mailto:hello@gaias-gifts.online">hello@gaias-gifts.online</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🕯️</div>
+          <div><strong>Class times</strong><br />See the <a href="classes.html">Classes page</a> for this month's schedule</div>
+        </div>
+        <div class="map-embed" style="margin-top:10px">
+          <iframe
+            title="Map to Gaia's Gifts"
+            width="100%" height="280" style="border:0" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=16+Broad+St,+Washington,+NJ+07882&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Send a message</h3>
+        <p style="color:var(--muted);font-size:0.95rem">Fill this out and your email app will open with the details ready to send.</p>
+        <form id="contactForm">
+          <div class="field">
+            <label for="cName">Your name</label>
+            <input id="cName" name="name" required />
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="cClass">Interested in</label>
+            <select id="cClass" name="topic">
+              <option value="General question">General question</option>
+              <option value="Reserve a class">Reserve a class</option>
+              <option value="Crystals / shop">Crystals / shop</option>
+              <option value="Reiki session">Reiki session</option>
+              <option value="Teaching with you">Teaching with you</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" required></textarea>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Send message ✉️</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px">
+            <span class="brand__mark">✶</span>
+            <span class="brand__name" style="color:var(--cream)">Gaia's Gifts</span>
+          </div>
+          <p>Curating unique crystals &amp; gems, charged with Reiki. On a mission to raise the collective vibration of the planet. 🤍</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="classes.html">Classes</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Visit &amp; Contact</a>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <a href="https://maps.google.com/?q=16+Broad+St+Washington+NJ" target="_blank" rel="noopener">16 Broad St, Washington, NJ</a>
+          <a href="tel:+19082231331">(908) 223-1331</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> Gaia's Gifts. Made with intention.</span>
+        <span>1% of proceeds pledged to global reforestation 🌳</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    // Prefill "interested in" if arriving from a class "Reserve" button
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const cls = params.get("class");
+      const sel = document.getElementById("cClass");
+      const msg = document.getElementById("cMsg");
+      if (cls) {
+        let opt = Array.from(sel.options).find((o) => o.value === "Reserve a class");
+        if (opt) sel.value = "Reserve a class";
+        msg.value = `Hi! I'd like to reserve a spot in "${cls}". Please let me know the next available date.`;
+      }
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim();
+        const email = document.getElementById("cEmail").value.trim();
+        const topic = sel.value;
+        const body = encodeURIComponent(
+          `${msg.value}\n\n— ${name}\n${email}`
+        );
+        const subject = encodeURIComponent(`[Gaia's Gifts] ${topic}`);
+        window.location.href = `mailto:hello@gaias-gifts.online?subject=${subject}&body=${body}`;
+        toast("Opening your email app…");
+      });
+    })();
+  </script>
+</body>
+</html>
