@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard — Gaia's Gifts</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dash-body">
+
+  <!-- LOGIN -->
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <span class="brand__mark">✶</span>
+      <h2 style="margin-bottom:4px">Owner Dashboard</h2>
+      <p style="color:var(--muted);margin-bottom:22px">Gaia's Gifts · please sign in</p>
+      <div class="field" style="text-align:left">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" autocomplete="current-password" autofocus />
+        <p class="help">Starter password is <strong>gaia</strong> — change it under Settings after you sign in.</p>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+      <p style="margin-top:18px"><a href="index.html" style="font-size:0.9rem">← Back to website</a></p>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" class="dash-shell hidden">
+    <aside class="dash-side">
+      <a class="brand" href="index.html" style="text-decoration:none">
+        <span class="brand__mark">✶</span>
+        <span>
+          <span class="brand__name">Gaia's Gifts</span><br />
+          <span class="brand__tag">Owner Dashboard</span>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <button class="active" data-target="overview">📊 Overview</button>
+        <button data-target="classes">🪷 Classes</button>
+        <button data-target="settings">⚙️ Settings</button>
+        <button data-target="help">❓ Help</button>
+      </nav>
+      <div class="dash-side__foot">
+        <a href="index.html" style="color:rgba(250,246,239,0.7)">↗ View live site</a>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <h1>Dashboard</h1>
+        <div class="dash-actions">
+          <button class="btn btn--ghost btn--sm" id="exportBtn">⬇ Backup</button>
+          <button class="btn btn--ghost btn--sm" id="importBtn">⬆ Restore</button>
+          <input type="file" id="importFile" accept="application/json" class="hidden" />
+          <button class="btn btn--amethyst btn--sm" id="addBtn">+ Add Class</button>
+          <button class="btn btn--sm" id="logoutBtn" style="background:#eee">Sign out</button>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section data-section="overview">
+        <div class="kpis">
+          <div class="kpi"><div class="kpi__label">Total classes</div><div class="kpi__num" id="kpiTotal">0</div></div>
+          <div class="kpi"><div class="kpi__label">Live on site</div><div class="kpi__num" id="kpiActive">0</div><div class="kpi__sub">visible to visitors</div></div>
+          <div class="kpi"><div class="kpi__label">Hidden</div><div class="kpi__num" id="kpiHidden">0</div></div>
+          <div class="kpi"><div class="kpi__label">Categories</div><div class="kpi__num" id="kpiCats">0</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h3>Total seats offered (live classes)</h3></div>
+          <div style="padding:26px"><span class="kpi__num" id="kpiSeats">0</span> <span style="color:var(--muted)">seats across all live classes each cycle</span></div>
+        </div>
+      </section>
+
+      <!-- CLASSES -->
+      <section data-section="classes" class="hidden">
+        <div class="panel">
+          <div class="panel__head">
+            <h3>Manage Classes</h3>
+            <button class="btn btn--amethyst btn--sm" onclick="document.getElementById('addBtn').click()">+ Add Class</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Class</th><th>Category</th><th>Schedule</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="classRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="help" style="margin-top:14px">Tip: click the <strong>status</strong> chip to instantly show or hide a class on your public website.</p>
+      </section>
+
+      <!-- SETTINGS -->
+      <section data-section="settings" class="hidden">
+        <div class="panel" style="max-width:560px">
+          <div class="panel__head"><h3>Settings</h3></div>
+          <div style="padding:26px">
+            <form id="settingsForm">
+              <div class="field">
+                <label for="setShopName">Shop name</label>
+                <input id="setShopName" />
+              </div>
+              <div class="field">
+                <label for="setNewPass">New dashboard password</label>
+                <input id="setNewPass" type="password" placeholder="Leave blank to keep current" />
+                <p class="help">Choose something only you and your team know.</p>
+              </div>
+              <button class="btn btn--primary" type="submit">Save settings</button>
+            </form>
+            <hr style="border:none;border-top:1px solid var(--line);margin:26px 0" />
+            <h4 style="font-family:var(--font-serif);font-size:1.2rem">Danger zone</h4>
+            <p class="help" style="margin-bottom:12px">Replace all your classes with the original starter set.</p>
+            <button class="btn btn--danger btn--sm" id="resetBtn">Reset to starter classes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section data-section="help" class="hidden">
+        <div class="panel" style="max-width:720px">
+          <div class="panel__head"><h3>How your dashboard works</h3></div>
+          <div style="padding:26px;line-height:1.7">
+            <p><strong>Adding &amp; editing classes.</strong> Use <em>+ Add Class</em> to create a class, or the ✏️ button to edit one. Anything you mark as <em>Live</em> shows up instantly on your public Classes page.</p>
+            <p><strong>Show / hide.</strong> Click a class's status chip to toggle it between Live and Hidden without deleting it — perfect for seasonal or paused classes.</p>
+            <p><strong>Backups.</strong> Your classes are saved in this browser. Click <em>⬇ Backup</em> regularly to download a copy, and <em>⬆ Restore</em> to load it back (or move it to another computer).</p>
+            <p><strong>Good to know.</strong> Because data is stored in this browser, edits made here appear for visitors using this same site. To sync edits across multiple devices automatically, you can later upgrade to a cloud database — just ask.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal__head">
+        <h3 id="modalTitle">Add Class</h3>
+        <button class="close-x" id="modalClose" type="button">×</button>
+      </div>
+      <form id="classForm">
+        <div class="modal__body">
+          <input type="hidden" name="id" />
+          <input type="hidden" name="color" />
+          <div class="form-grid">
+            <div class="field full">
+              <label>Class title *</label>
+              <input name="title" required placeholder="e.g. Conversations with Crystals" />
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <select name="category"></select>
+            </div>
+            <div class="field">
+              <label>Instructor / guide</label>
+              <input name="instructor" placeholder="e.g. Julia · Usui Reiki Master" />
+            </div>
+            <div class="field">
+              <label>Price</label>
+              <input name="price" placeholder="e.g. 25  (or leave blank)" />
+            </div>
+            <div class="field">
+              <label>Price unit</label>
+              <input name="unit" placeholder="per session" />
+            </div>
+            <div class="field">
+              <label>Schedule</label>
+              <input name="schedule" placeholder="First Monday monthly · 7:00 PM" />
+            </div>
+            <div class="field">
+              <label>Duration</label>
+              <input name="duration" placeholder="60 minutes" />
+            </div>
+            <div class="field full">
+              <label>Location</label>
+              <input name="location" placeholder="16 Broad St, Washington, NJ" />
+            </div>
+            <div class="field">
+              <label>Capacity (seats)</label>
+              <input name="capacity" type="number" min="0" placeholder="12" />
+            </div>
+            <div class="field">
+              <label>Icon / emoji</label>
+              <input name="icon" placeholder="💎" maxlength="4" />
+            </div>
+            <div class="field full">
+              <label>Description</label>
+              <textarea name="description" placeholder="A short, inviting description of the class…"></textarea>
+            </div>
+            <div class="field full">
+              <label>Card color</label>
+              <div id="colorSwatches" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+            </div>
+            <div class="field full">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+                <input name="active" type="checkbox" style="width:auto" />
+                <span>Show this class on the public website (Live)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--ghost btn--sm" type="button" id="modalCancel">Cancel</button>
+          <button class="btn btn--primary btn--sm" type="submit">Save class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
